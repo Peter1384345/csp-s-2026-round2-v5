@@ -45,6 +45,7 @@ ctx.Math = Math; ctx.JSON = JSON; ctx.Date = Date; ctx.Number = Number;
 
 const DATA_FILES = [
   'js/data/syllabus.js',
+  'js/data/syllabus-map.js',
   'js/data/relations.js',
   'js/data/problems-A.js', 'js/data/problems-B.js', 'js/data/problems-C.js',
   'js/data/problems-D.js', 'js/data/problems-E.js',
@@ -249,6 +250,33 @@ if (uncovered.length) warns.push(`以下考点没有对应题目(${uncovered.len
   });
   const lonely = syllabus.filter(function (k) { return !linked[k.id]; });
   if (lonely.length) warns.push(`星图中孤立无连线的考点(${lonely.length}): ${lonely.map(k => k.name).join(', ')}`);
+})();
+
+/* ---------------- 6. 与 NOI 大纲（198 条）的映射 ---------------- */
+(function () {
+  const map = win.CSP.syllabusMap || {};
+  const meta = win.CSP.syllabusMapMeta || {};
+  const outlineCount = meta.outlinePoints || 198;
+  const keys = Object.keys(map);
+  let badKey = 0, badIdx = 0, badName = 0, mapped = 0;
+  keys.forEach(function (id) {
+    if (!ids.has(id)) { errors.push('syllabus-map: 未知考点 id ' + id); badKey++; return; }
+    const arr = map[id];
+    if (!Array.isArray(arr)) { errors.push('syllabus-map: ' + id + ' 不是数组'); badKey++; return; }
+    if (arr.length) mapped++;
+    arr.forEach(function (t) {
+      if (!t || typeof t.i !== 'number' || t.i < 0 || t.i >= outlineCount) {
+        errors.push('syllabus-map: ' + id + ' 大纲下标越界 ' + (t && t.i)); badIdx++; return;
+      }
+      if (!t.name || !String(t.name).trim()) { errors.push('syllabus-map: ' + id + ' 下标 ' + t.i + ' 缺少名称'); badName++; }
+    });
+  });
+  const missing = syllabus.filter(function (k) { return !(k.id in map); });
+  if (missing.length) errors.push('syllabus-map: 以下考点没有映射条目(' + missing.length + '): ' + missing.map(function (k) { return k.id; }).join(', '));
+  if (mapped < 70) warns.push('syllabus-map: 映射覆盖偏低 ' + mapped + '/' + syllabus.length);
+  console.log('\nNOI 大纲映射：');
+  console.log('  考点 ' + keys.length + ' / ' + syllabus.length + '   已映射 ' + mapped +
+    '   大纲无对应 ' + (keys.length - mapped) + '   非法 id ' + badKey + '   越界 ' + badIdx + '   缺名 ' + badName);
 })();
 
 /* ---------------- 输出 ---------------- */

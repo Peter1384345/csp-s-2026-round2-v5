@@ -98,6 +98,16 @@
         return '<a class="chip" href="#/problem/' + p.id + '">' + p.id.toUpperCase() + ' ' + U.esc(p.title) + '</a>';
       }).join('') + '</div>';
     }
+    var om = (global.CSP.syllabusMap || {})[kid];
+    if (om && om.length) {
+      h += '<h4>在 NOI 大纲中的位置</h4><div class="mono-sm" style="font-size:12.5px;color:#9fd0ff;line-height:1.9">' +
+        om.map(function (x) { return '· ' + U.esc(x.name); }).join('<br>') + '</div>' +
+        '<div class="mono-sm" style="font-size:12px;color:#8ba1bd;margin-top:6px">' +
+        '对应《NOI 大纲（2025 年修订版）》第 ' + om.map(function (x) { return x.i; }).join('、') + ' 条 · ' +
+        '<a href="https://peter1384345.github.io/noi-2027-plan/app.html#/syllabus" target="_blank" rel="noopener">在一年计划查看大纲全文 →</a></div>';
+    }
+    h += '<h4>延伸讲义</h4><div class="mono-sm" style="font-size:12.5px;color:#8ba1bd">' +
+      '<a href="https://github.com/Peter1384345/cpp-daily" target="_blank" rel="noopener">cpp-daily 每日一练（19 期讲义 + 可编译实现）→</a></div>';
     return h + '</div>';
   }
   function U0() { return global.CSP.store; }

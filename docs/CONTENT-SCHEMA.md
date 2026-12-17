@@ -253,9 +253,11 @@ function solve(input, T) {
     pitfalls: ['易错点1', '易错点2'],          // 2–4 条，真实考场踩坑
     template: '#include <bits/stdc++.h>\n// 关键代码骨架（≤ 12 行）',
     pattern: '看到「……」「……」的题面，就往这个方向想',  // 识别套路
-    related: ['p01', 'p02']                    // 相关题目 id（可选，尽量填）
+    related: ['p01', 'p02']                    // 相关题目 id（可选，留空即自动反查）
   };
 })();
 ```
 
 **`id` 必须是 `js/data/syllabus.js` 中已存在的 id**，否则会被丢弃。
+
+**关于 `related`**：全站 90 张卡目前都留空 —— 卡片页的「相关题目」由 `problems[].knowledge` **自动反查**生成，因此手填 `related` 只用于极少数需要额外点名的情况。优先改题目侧的 `knowledge`，不要两边各填一份。

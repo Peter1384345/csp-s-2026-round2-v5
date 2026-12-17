@@ -7,6 +7,24 @@
 
 ---
 
+## 仓库定位（唯一入口）
+
+本仓库是**第二轮题库、判题与可视化的唯一实现**，其它仓库不得再复制判题逻辑：
+
+| 资产 | 唯一位置 | 说明 |
+|---|---|---|
+| 考纲字典（第二轮可命题子集） | `js/data/syllabus.js` | 90 条，id 形如 `basic.prefix`，**已冻结** |
+| 与 NOI 大纲 198 条的映射 | `js/data/syllabus-map.js` | 只增不改的跨库映射表 |
+| 题目（schema + 数据） | `js/data/problems-*.js` | 75 题 × 5 测试点，字段契约见 `docs/CONTENT-SCHEMA.md` |
+| 知识卡 | `js/data/cards-*.js` | 90 张，键即考纲 id |
+| 依赖边 | `js/data/relations.js` | 114 条前置关系 |
+| 判题内核 | `js/core/judge.js` + `docs/SHARED-SHA256` | 双通道（Wandbox / Compiler Explorer），共享内核哈希由 `tools/verify-shared.js` 锁定 |
+| 内容契约 | `docs/CONTENT-SCHEMA.md` | 出题前必读 |
+
+**边界**：讲义与 C++ 参考实现的生产在 `cpp-daily`；第一轮笔试在 `csp-s-preparation`；路线与课程在 `cpp-oi-roadmap`；一年计划与资料库在 `noi-2027-plan`。`docs/legacy/` 存放已并入的旧仓库（pro / review / second-round），**只读**。
+
+---
+
 ## ✨ 核心功能
 
 | 模块 | 说明 |

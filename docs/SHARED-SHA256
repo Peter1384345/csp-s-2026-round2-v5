@@ -1,0 +1,8 @@
+# 共享内核哈希清单（由 tools/verify-shared.js --update 生成）
+# 修改内核后必须重新生成；其它站点复制内核时以此表为准。
+
+87f4443df823bc8205c39072104f23132239067a062e0288357775d7d338f8a4  js/core/judge.js
+50f96ae2449bd50fbd64c5378d6fe6b9745c0ebdba4c897aba419cbf8f7d54e9  js/core/trace.js
+96412fcc3ad3a85ede7d35d4c56c3e50e489222e21fd6d45aa49103884e3a326  js/core/runner.js
+56606d830d2fb21e255dfdc875b72218a25fefd7885699782fbeb8315cb2bc89  js/core/editor.js
+cff311ed2c10a1af1530756d1af0e0da28ae46e848cf7eb611408c88fb4542b5  js/core/render.js

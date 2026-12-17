@@ -26,6 +26,11 @@ const ROOT = path.join(__dirname, '..');
   ok(liveIdx.length === localIdx.length, 'index.html 与本地一致',
     `local=${localIdx.length} live=${liveIdx.length} ver=${ver}`);
 
+  /* 1b. 资源指纹必须同步：手工 ?v= 若漏改，学生会一直拿到旧 JS */
+  const localVer = (localIdx.match(/v=(\d+)/) || [])[1];
+  ok(!!localVer && localVer === ver, '线上资源指纹与本地一致',
+    `local=v${localVer} live=v${ver}`);
+
   /* 2. 关键资源可达 */
   const assets = liveIdx.match(/(?:src|href)="([^"]+)"/g).map(s => s.replace(/^(?:src|href)="/, '').replace(/"$/, ''));
   const localAssets = assets.filter(a => !/^https?:/.test(a) && !a.startsWith('data:'));
@@ -66,6 +71,11 @@ const ROOT = path.join(__dirname, '..');
   const relJs = await (await fetch(BASE + (localAssets.find(a => a.indexOf('relations.js') >= 0) || 'js/data/relations.js'))).text();
   const relCount = (relJs.match(/\['[a-z]+\.[a-z]+',\s*'[a-z]+\.[a-z]+'/g) || []).length;
   ok(relCount > 100, '知识星图依赖连线数据已上线', relCount + ' 条');
+
+  /* 3d. NOI 大纲映射表已上线 */
+  const mapData = await (await fetch(BASE + 'js/data/syllabus-map.js')).text();
+  ok(mapData.indexOf('syllabusMapMeta') >= 0 && (mapData.match(/': \[/g) || []).length === 90,
+    'NOI 大纲映射表已上线（90 条考点）');
 
   /* 4. 数据规模 */
   let total = 0;
