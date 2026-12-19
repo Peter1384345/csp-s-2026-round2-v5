@@ -11,8 +11,18 @@ node tools/verify-cpp.js        # 真实编译：把每题 std.code 丢给 Wandb
 node tools/verify-starmap.js    # 星图布局：90 星有坐标、无重叠、无越界、连线可解析
 node tools/verify-render.js     # 渲染层自检
 node tools/verify-shared.js     # 共享内核哈希与 docs/SHARED-SHA256 一致
+node tools/check-map-outline.js # 有 noi-2027-plan 检出时：映射与大纲 198 条逐条比对
 node tools/check-live.js        # 线上部署：index.html 长度 + 资源指纹 v + 关键能力已上线
 ```
+
+改了 `cpp-daily/index.js`（新增一期讲义）后，必须先同步一次再发布：
+
+```bash
+node tools/sync-daily-links.js ../../cpp-daily/index.js
+```
+
+它会把「考点 → 第几期」翻成同源 `js/data/daily-links.js`（生成物，勿手改），
+并把资源指纹整体递增（`?v=`）——否则学生拿到旧数据。
 
 通过判据：
 
@@ -20,6 +30,7 @@ node tools/check-live.js        # 线上部署：index.html 长度 + 资源指�
 - `ref 测试点通过: 375  失败: 0`，`可视化可运行: 75  失败: 0`；
 - 知识卡 90 / 考纲 90，考点被题目覆盖 ≥ 83；
 - 映射：`考点 90 / 90   已映射 79`，越界 0、缺名 0；
+- 逐期深链：`覆盖考点 23   链接 27 条`，条目 URL 形如 `.../cpp-daily/blob/main/0004_dsu.md`；
 - 依赖连线 ≥ 114，端点全部可解析；
 - 线上指纹 `v` 与本地一致（手工改 `?v=` 后必须整体递增）。
 

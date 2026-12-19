@@ -46,6 +46,7 @@ ctx.Math = Math; ctx.JSON = JSON; ctx.Date = Date; ctx.Number = Number;
 const DATA_FILES = [
   'js/data/syllabus.js',
   'js/data/syllabus-map.js',
+  'js/data/daily-links.js',
   'js/data/relations.js',
   'js/data/problems-A.js', 'js/data/problems-B.js', 'js/data/problems-C.js',
   'js/data/problems-D.js', 'js/data/problems-E.js',
@@ -277,6 +278,30 @@ if (uncovered.length) warns.push(`以下考点没有对应题目(${uncovered.len
   console.log('\nNOI 大纲映射：');
   console.log('  考点 ' + keys.length + ' / ' + syllabus.length + '   已映射 ' + mapped +
     '   大纲无对应 ' + (keys.length - mapped) + '   非法 id ' + badKey + '   越界 ' + badIdx + '   缺名 ' + badName);
+})();
+
+/* ---------------- 7. cpp-daily 逐期深链（生成物） ---------------- */
+(function () {
+  const dl = win.CSP.dailyLinks || {};
+  const meta = win.CSP.dailyLinksMeta || {};
+  const keys = Object.keys(dl);
+  let badTopic = 0, badItem = 0, lessons = 0;
+  keys.forEach(function (k) {
+    if (!ids.has(k)) { errors.push('daily-links: 未知考点 id ' + k); badTopic++; return; }
+    if (!Array.isArray(dl[k]) || !dl[k].length) { errors.push('daily-links: ' + k + ' 条目为空'); badTopic++; return; }
+    dl[k].forEach(function (x) {
+      lessons++;
+      const okNo = typeof x.no === 'number' && x.no > 0;
+      const okTitle = x.title && String(x.title).trim();
+      const okUrl = typeof x.url === 'string' && /^https:\/\/github\.com\/Peter1384345\/cpp-daily\/blob\/main\/\d{4}_[a-z0-9_]+\.md$/.test(x.url);
+      if (!okNo || !okTitle || !okUrl) { errors.push('daily-links: ' + k + ' 条目非法 ' + JSON.stringify(x)); badItem++; }
+    });
+  });
+  if (!meta.sourceSha256) warns.push('daily-links: 缺少来源哈希，请重跑 tools/sync-daily-links.js');
+  if (keys.length < 20) warns.push('daily-links: 覆盖偏少 ' + keys.length + ' 个考点');
+  console.log('\ncpp-daily 逐期深链：');
+  console.log('  覆盖考点 ' + keys.length + '   链接 ' + lessons + ' 条   非法考点 ' + badTopic + '   非法条目 ' + badItem +
+    '   来源 ' + (meta.source || '-') + '@' + (meta.sourceSha256 || '-'));
 })();
 
 /* ---------------- 输出 ---------------- */
