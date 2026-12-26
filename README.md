@@ -167,4 +167,4 @@ node tools/verify-cpp.js      # C++ 参考解独立验证（需联网）
 本项目为个人备考工具，与 CCF 无任何关联；题目为原创模拟题，**非历年真题**。
 考试时间、大纲与评分标准以 **NOI 官网（noi.cn）与 CCF 官方通知** 为准。
 
-[MIT License](LICENSE)
+[MIT + No Capture License (MITNC-1.1)](LICENSE)
